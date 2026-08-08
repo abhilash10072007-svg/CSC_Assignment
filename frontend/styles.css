@@ -57,6 +57,19 @@ body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:20;bac
 @keyframes status-blink{0%,100%{opacity:1}50%{opacity:.45}}@keyframes badge-float{0%,100%{transform:rotate(8deg) translateY(0)}50%{transform:rotate(3deg) translateY(-10px)}}@keyframes scroll-nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 @media(max-width:800px){.nav-shell{margin:0;border-radius:0;border-left:0;border-right:0;height:66px;padding:0 16px}.hero{min-height:auto;padding:75px 0 90px}.hero-grid{gap:55px}.hero h1{font-size:clamp(3.3rem,14vw,5rem)}.hero-badge{right:0;bottom:-18px;width:88px;height:88px}.hero-scroll{left:16px}.stats{margin-top:-24px}.stats-grid{border-radius:14px}.stats-grid div{padding:20px 16px}.section.wrap:before{display:none}.dark-section:before{font-size:8rem}.cta:before{font-size:7rem}}
 @media(prefers-reduced-motion:reduce){.utility-status,.hero-badge,.hero-scroll span{animation:none}}
+
+/* Keep the hero expressive without letting the composition collapse at smaller desktop widths. */
+.hero{min-height:590px;padding:92px 0 88px}
+.hero-grid{grid-template-columns:minmax(0,1.12fr) minmax(360px,.88fr);gap:56px}
+.hero h1{font-size:clamp(3.25rem,5.4vw,5.8rem);line-height:.94;max-width:650px}
+.hero-copy{max-width:500px}
+.hero-visual{min-width:0;padding-right:18px}
+.hero-card{width:min(100%,430px)}
+.hero-badge{right:-4px;bottom:18px}
+.stats{margin-top:-26px}
+.stats-grid{position:relative}
+@media(max-width:980px) and (min-width:801px){.hero{padding-top:80px}.hero-grid{grid-template-columns:minmax(0,1fr) minmax(310px,.8fr);gap:34px}.hero h1{font-size:clamp(3.2rem,5.8vw,5rem)}.hero-card{transform:rotate(1.5deg) scale(.94)}}
+@media(max-width:800px){.hero{padding:70px 0 88px}.hero-grid{grid-template-columns:1fr;gap:48px}.hero h1{font-size:clamp(3.2rem,13vw,5rem);max-width:520px}.hero-visual{padding-right:0}.hero-card{width:min(100%,390px)}.stats{margin-top:-20px}}
 .gallery-section{position:relative;overflow:hidden}.gallery-section:before{content:'';position:absolute;width:360px;height:360px;border:1px solid #ffffff18;border-radius:50%;left:-180px;bottom:-160px;animation:orbit 22s linear infinite}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .75s var(--ease-out),transform .75s var(--ease-out)}
 .reveal.is-visible{opacity:1;transform:none}
