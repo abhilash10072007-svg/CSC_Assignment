@@ -38,6 +38,8 @@ body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:20;bac
 .stats-grid div{position:relative;overflow:hidden}.stats-grid div:after{content:'';position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--gold);transform:translateX(-105%);transition:transform .65s var(--ease-out)}.stats-grid div.is-visible:after{transform:none}
 .page-hero{position:relative;overflow:hidden}.page-hero:after{content:'';position:absolute;width:480px;height:480px;border:1px solid #ffffff20;border-radius:50%;right:-180px;top:-220px;animation:orbit 26s linear infinite}.page-hero .wrap{position:relative;z-index:1}
 .section-heading h2 em,.page-hero h1 em{background:linear-gradient(100deg,var(--gold) 20%,#fff 45%,var(--gold) 70%);background-size:220% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:text-shimmer 6s linear infinite}
+.course-grid{align-items:stretch}.course-card{min-height:420px}.course-art{flex:0 0 142px}.course-meta{min-height:1.2em}.course-card h3{min-height:2.2em;display:flex;align-items:flex-start}.course-card>p:not(.course-meta){min-height:4.8em}.card-bottom{min-height:35px;align-items:center}.timeline{grid-template-columns:repeat(6,1fr)}
+@media(max-width:800px){.course-card{min-height:0}.course-card h3,.course-card>p:not(.course-meta){min-height:0}.timeline{grid-template-columns:1fr}}
 .gallery-section{position:relative;overflow:hidden}.gallery-section:before{content:'';position:absolute;width:360px;height:360px;border:1px solid #ffffff18;border-radius:50%;left:-180px;bottom:-160px;animation:orbit 22s linear infinite}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .75s var(--ease-out),transform .75s var(--ease-out)}
 .reveal.is-visible{opacity:1;transform:none}
