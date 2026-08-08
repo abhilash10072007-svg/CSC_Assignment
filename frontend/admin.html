@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSC Enquiries</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <style>
+    body { padding: 40px 0; }
+    .inbox { display: grid; gap: 16px; }
+    .enquiry { background: #fff; border: 1px solid var(--line); padding: 24px; }
+    .enquiry h2 { font-size: 1.5rem; margin-bottom: 8px; }
+    .enquiry-meta { color: var(--muted); font-size: .82rem; margin-bottom: 15px; }
+    .enquiry p { margin: 7px 0; }
+    .empty { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="eyebrow gold">OWNER INBOX</p>
+    <h1>Website enquiries</h1>
+    <p class="catalogue-note">New submissions are saved here so they remain readable even when email notifications are not configured.</p>
+    <div id="inbox" class="inbox"><p class="empty">Loading enquiries…</p></div>
+  </main>
+  <script>
+    const token = new URLSearchParams(location.search).get('token');
+    const inbox = document.querySelector('#inbox');
+    const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[character]));
+    fetch('/api/enquiries', {headers: {'X-Admin-Token': token || ''}})
+      .then(response => response.ok ? response.json() : Promise.reject(new Error('Unable to load enquiries. Check the admin token.')))
+      .then(items => { inbox.innerHTML = items.length ? items.map(item => `<article class="enquiry"><h2>${escapeHtml(item.name)}</h2><div class="enquiry-meta">${escapeHtml(item.submitted_at)} · ${escapeHtml(item.preferred_center)}</div><p><strong>Phone:</strong> ${escapeHtml(item.phone)}</p><p><strong>Email:</strong> ${escapeHtml(item.email || 'Not provided')}</p><p><strong>Course:</strong> ${escapeHtml(item.course_interested)}</p><p><strong>Message:</strong> ${escapeHtml(item.message || 'Not provided')}</p></article>`).join('') : '<p class="empty">No enquiries yet.</p>'; })
+      .catch(error => { inbox.innerHTML = `<p class="empty">${error.message}</p>`; });
+  </script>
+</body>
+</html>

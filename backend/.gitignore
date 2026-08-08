@@ -4,5 +4,5 @@ __pycache__/
 *.pyc
 .env.example
 .DS_Store
-
+enquiries.json
 
