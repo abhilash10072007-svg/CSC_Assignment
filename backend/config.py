@@ -1,7 +1,7 @@
 import os
 
 MONGODB_URI = os.getenv("MONGODB_URI", "mongodb://localhost:27017")
-MONGODB_DB = os.getenv("MONGODB_DB", "csc_college")
+MONGODB_DB = os.getenv("MONGODB_DB", "csc_sundarapuram")
 OWNER_EMAIL = os.getenv("OWNER_EMAIL", "abhilash10072007@gmail.com")
 ADMIN_TOKEN = os.getenv("ADMIN_TOKEN", "")
 SMTP_HOST = os.getenv("SMTP_HOST", "smtp.gmail.com")
